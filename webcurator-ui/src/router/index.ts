@@ -52,6 +52,21 @@ export const routes = {
               name: "target-new",
               component: () => import("@/views/target/TargetNew.vue"),
             },
+            {
+              path: "groups",
+              name: "group-list",
+              component: () => import("@/views/group/GroupList.vue"),
+            },
+            {
+              path: "groups/:id",
+              name: "group",
+              component: () => import("@/views/group/Group.vue"),
+            },
+            {
+              path: "groups/new",
+              name: "group-new",
+              component: () => import("@/views/group/GroupNew.vue"),
+            },
           ],
         },
       ],

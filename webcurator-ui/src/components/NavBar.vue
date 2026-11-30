@@ -8,6 +8,7 @@
             >Dashboard</router-link
           >
           <router-link class="nav-bar-link" to="/targets">Targets</router-link>
+          <router-link class="nav-bar-link" to="/groups">Groups</router-link>
         </div>
         <div class="nav-bar-links pr-4">
           <Button label="Logout" @click="logout" />
