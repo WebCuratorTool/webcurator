@@ -89,10 +89,15 @@ public class InTrayDAO {
     }
     
     public Pagination getNotifications(Long userOid, int pageNum, int pageSize) {
-        Map <String,Long>params = new HashMap<String,Long>();
-        params.put("recipientOid", userOid);
 
-        return new Pagination(Notification.QRY_CNT_USER_NOTIFICATIONS, Notification.QRY_GET_USER_NOTIFICATIONS, params, pageNum, pageSize, true);
+        Session session = currentSession();
+        Query<Notification> query = session.createNamedQuery(Notification.QRY_GET_USER_NOTIFICATIONS, Notification.class);
+        Query<Long> cntQuery = session.createNamedQuery(Notification.QRY_CNT_USER_NOTIFICATIONS, Long.class);
+        query.setParameter("recipientOid", userOid, Long.class);
+        cntQuery.setParameter("recipientOid", userOid, Long.class);
+
+        return new Pagination(cntQuery, query, pageNum, pageSize);
+
     }
 
     public long countNotifications(final Long userOid) {

@@ -49,9 +49,6 @@ public class Pagination {
 	/** The logger. */
 	private static Log log = LogFactory.getLog(Pagination.class);
 
-	@Autowired
-	private EntityManager entityManager;
-
 	/** The default constructor. */
 	public Pagination() {
 		results = new ArrayList();
@@ -128,27 +125,6 @@ public class Pagination {
 		
 	}
 	
-
-	/** 
-	 * Constructor that accepts the query params and page number to display.
-	 * @param aQuery query.
-	 * @param aParams the query parameters.
-	 * @param aPage the page number to return.
-	 * @param aPageSize the size of the page to return
-	 * @param isNamedQuery true if the query is a named query
-	 */
-	public Pagination(final String cntQuery, final String aQuery, final Map aParams, final int aPage, final int aPageSize, final boolean isNamedQuery) {
-		page = aPage;
-		pageSize = aPageSize;
-		Session session = currentSession();
-		Query q = isNamedQuery ? session.createNamedQuery(aQuery) : session.createQuery(aQuery);
-		Query cq = isNamedQuery ? session.createNamedQuery(cntQuery) : session.createQuery(cntQuery);
-		bindQueryParams(q, aParams);
-		bindQueryParams(cq, aParams);
-		init(cq, q);
-	}
-	
-
 	/**
 	 * Return a flag to indicate if there is a next page.
 	 * @return a flag to indicate if there is a next page
@@ -259,10 +235,6 @@ public class Pagination {
 	
 	public int getNumberOfPages() {
 		return (total - 1) / pageSize;
-	}
-
-	private Session currentSession() {
-		return entityManager.unwrap(Session.class);
 	}
 
 }

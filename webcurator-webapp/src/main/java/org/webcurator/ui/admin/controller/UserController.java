@@ -30,6 +30,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
@@ -84,6 +85,7 @@ public class UserController {
     }
 
     @RequestMapping(method = RequestMethod.POST, path = "/curator/admin/user.html")
+    @Transactional
     protected ModelAndView processFormSubmission(HttpServletRequest aReq, @ModelAttribute UserCommand userCommand, BindingResult bindingResult)
             throws Exception {
 

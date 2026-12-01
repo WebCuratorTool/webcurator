@@ -119,6 +119,7 @@ public class RoleController {
     }
 
     @RequestMapping(path = "/curator/admin/role.html", method = RequestMethod.POST)
+    @Transactional
     protected ModelAndView processFormSubmission(HttpServletRequest aReq, @ModelAttribute RoleCommand roleCommand, BindingResult bindingResult)
             throws Exception {
         roleValidator.validate(roleCommand, bindingResult);
