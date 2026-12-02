@@ -58,7 +58,7 @@ public class ProfileDAO extends BaseDAO {
 					public Object doInTransaction(TransactionStatus ts) {
 						try { 
 							log.debug("Before Saving of Profile: " + aProfile.getName());
-							currentSession().persist(aProfile);
+							currentSession().merge(aProfile);
 							log.debug("After Saving Profile: " + aProfile.getName());
 						}
 						catch(Exception ex) {

@@ -50,7 +50,7 @@ public class IndicatorDAO {
                     public Object doInTransaction(TransactionStatus ts) {
                         try { 
                             log.debug("Before Saving of Object");
-                            currentSession().persist(aObject);
+                            currentSession().merge(aObject);
                             log.debug("After Saving Object");
                         }
                         catch(Exception ex) {

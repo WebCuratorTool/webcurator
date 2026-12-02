@@ -72,7 +72,7 @@ public class LogonDurationDAO {
                     public Object doInTransaction(TransactionStatus ts) {
                         try {
                             log.debug("Before saving of the LogonDuration");
-                            currentSession().persist(ld);
+                            currentSession().merge(ld);
                             log.debug("After saving of the LogonDuration");
                         } catch (DataAccessException ex) {
                             log.warn("Setting Rollback Only", ex);
@@ -114,7 +114,7 @@ public class LogonDurationDAO {
                         public Object doInTransaction(TransactionStatus ts) {
                             try {
                                 log.debug("Before saving of the LogonDuration");
-                                session.persist(ld);
+                                session.merge(ld);
                                 log.debug("After saving of the LogonDuration");
                             } catch (DataAccessException ex) {
                                 log.warn("Setting Rollback Only", ex);
@@ -156,7 +156,7 @@ public class LogonDurationDAO {
                     new TransactionCallback() {
                         public Object doInTransaction(TransactionStatus ts) {
                             try {
-                                session.persist(ld);
+                                session.merge(ld);
                             } catch (DataAccessException ex) {
                                 log.warn("Setting Rollback Only", ex);
                                 ts.setRollbackOnly();

@@ -251,7 +251,7 @@ public class InTrayDAO {
                     public Object doInTransaction(TransactionStatus ts) {
                         try {
                             log.debug("Before Save of Object");
-                            currentSession().persist(task);
+                            currentSession().merge(task);
                             log.debug("After Save of Object");
                         }
                         catch (DataAccessException e) {
@@ -287,7 +287,7 @@ public class InTrayDAO {
                     public Object doInTransaction(TransactionStatus ts) {
                         try {
                             log.debug("Before Save of Object");
-                            currentSession().persist(task);
+                            currentSession().merge(task);
                             log.debug("After Save of Object");
                         }
                         catch (DataAccessException e) {

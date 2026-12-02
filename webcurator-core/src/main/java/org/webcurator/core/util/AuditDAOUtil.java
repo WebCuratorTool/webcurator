@@ -64,7 +64,7 @@ public class AuditDAOUtil implements Auditor {
                     public Object doInTransaction(TransactionStatus ts) {
                         try { 
                             log.debug("Before Saving of the Audit Object");
-                            currentSession().persist(audit);
+                            currentSession().merge(audit);
                             log.debug("After Saving of the AUdit Object");
                         }
                         catch(Exception ex) {
@@ -109,7 +109,7 @@ public class AuditDAOUtil implements Auditor {
                     public Object doInTransaction(TransactionStatus ts) {
                         try { 
                             log.debug("Before Saving of the Audit Object");
-                            currentSession().persist(audit);
+                            currentSession().merge(audit);
                             log.debug("After Saving of the AUdit Object");
                         }
                         catch(Exception ex) {
@@ -149,7 +149,7 @@ public class AuditDAOUtil implements Auditor {
                     public Object doInTransaction(TransactionStatus ts) {
                         try { 
                             log.debug("Before Saving of the Audit Object");
-                            currentSession().persist(audit);
+                            currentSession().merge(audit);
                             log.debug("After Saving of the AUdit Object");
                         }
                         catch(Exception ex) {

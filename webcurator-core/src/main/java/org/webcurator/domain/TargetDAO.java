@@ -453,10 +453,10 @@ public class TargetDAO extends BaseDAO {
     public Pagination searchGroups(final int pageNumber, final int pageSize, final Long searchOid, final String name, final String owner, final String agency, final String memberOf, final String groupType, final boolean nondisplayonly) {
 
         CriteriaBuilder cb = currentSession().getCriteriaBuilder();
-        CriteriaQuery<Target> query = cb.createQuery(Target.class);
+        CriteriaQuery<TargetGroup> query = cb.createQuery(TargetGroup.class);
         CriteriaQuery<Long> cntQuery = cb.createQuery(Long.class);
-        Root<Target> root = query.from(Target.class);
-        Root<Target> cntRoot = cntQuery.from(Target.class);
+        Root<TargetGroup> root = query.from(TargetGroup.class);
+        Root<TargetGroup> cntRoot = cntQuery.from(TargetGroup.class);
         query.select(root);
         cntQuery.select(cb.count(cntRoot));
 
@@ -482,8 +482,8 @@ public class TargetDAO extends BaseDAO {
         Predicate memberOfPredicate = cb.and();
         Predicate cntMemberOfPredicate = cb.and();
         if (!Utils.isEmpty(memberOf)) {
-            Join<GroupMember, Target> groupMemberJoin = root.join("parents").join("parent");
-            Join<GroupMember, Target> cntGroupMemberJoin = cntRoot.join("parents").join("parent");
+            Join<GroupMember, TargetGroup> groupMemberJoin = root.join("parents").join("parent");
+            Join<GroupMember, TargetGroup> cntGroupMemberJoin = cntRoot.join("parents").join("parent");
             memberOfPredicate = cb.like(groupMemberJoin.get("name"), memberOf.trim() + "%");
             cntMemberOfPredicate = cb.like(cntGroupMemberJoin.get("name"), memberOf.trim() + "%");
         }
