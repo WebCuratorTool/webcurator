@@ -36,15 +36,29 @@ const removeAnnotation = (index: number) => {
 </script>
 
 <template>
-  <div class="flex justify-between">
-    <h4 class="mt-4">Annotations</h4>
+  <div class="flex items-center justify-between mt-6">
+    <h4
+      style="display: inline-block; height: auto; margin: 0; padding: 0 0 4px 0"
+    >
+      Annotations
+    </h4>
   </div>
 
-  <WctTabViewPanel>
+  <WctTabViewPanel class="mt-2">
     <div v-if="editing" class="mb-4">
-      <Textarea v-model="newNote" rows="3" class="mb-2" placeholder="Add annotation" />
+      <Textarea
+        v-model="newNote"
+        rows="3"
+        class="mb-2"
+        placeholder="Add annotation"
+      />
       <div class="flex justify-end">
-        <Button class="wct-primary-button" icon="pi pi-plus" label="Add" @click="addAnnotation" />
+        <Button
+          class="wct-primary-button"
+          icon="pi pi-plus"
+          label="Add"
+          @click="addAnnotation"
+        />
       </div>
     </div>
 

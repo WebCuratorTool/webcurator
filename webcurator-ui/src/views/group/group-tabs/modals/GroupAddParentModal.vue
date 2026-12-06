@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DynamicDialogInstance } from "primevue/dynamicdialogoptions";
-import { inject, onMounted, ref, type Ref } from "vue";
+import { inject, onMounted, type Ref, ref } from "vue";
 
 import { formatGroupState } from "@/stores/group";
 import { useFetch, type UseFetchApis } from "@/utils/rest.api";
@@ -26,7 +26,7 @@ if (!payload) {
 const { groupId, existingParentId, onSelect } = payload as {
   groupId: number;
   existingParentId?: number;
-  onSelect: (parentId: number) => Promise<void>;
+  onSelect: CallableFunction;
 };
 
 const rest: UseFetchApis = useFetch();
@@ -50,10 +50,14 @@ const fetchGroups = async () => {
       { header: "X-HTTP-Method-Override", value: "GET" },
     );
 
-    groups.value = (response.groups || []).filter((group) => group.id !== groupId);
+    groups.value = (response.groups || []).filter(
+      (group) => group.id !== groupId,
+    );
 
     if (existingParentId) {
-      selectedParent.value = groups.value.find((group) => group.id === existingParentId);
+      selectedParent.value = groups.value.find(
+        (group) => group.id === existingParentId,
+      );
     }
   } finally {
     loading.value = false;
@@ -75,8 +79,18 @@ onMounted(() => {
 
 <template>
   <div class="flex gap-2 mb-3">
-    <InputText v-model="searchTerm" class="w-full" placeholder="Search by name" @keyup.enter="fetchGroups" />
-    <Button class="wct-primary-button" label="Search" icon="pi pi-search" @click="fetchGroups" />
+    <InputText
+      v-model="searchTerm"
+      class="w-full"
+      placeholder="Search by name"
+      @keyup.enter="fetchGroups"
+    />
+    <Button
+      class="wct-primary-button"
+      label="Search"
+      icon="pi pi-search"
+      @click="fetchGroups"
+    />
   </div>
 
   <DataTable
@@ -102,6 +116,11 @@ onMounted(() => {
 
   <div class="flex justify-end mt-4 gap-2">
     <Button label="Cancel" outlined @click="dialogRef?.close()" />
-    <Button class="wct-primary-button" label="Save" @click="selectParent" :disabled="!selectedParent" />
+    <Button
+      class="wct-primary-button"
+      label="Save"
+      @click="selectParent"
+      :disabled="!selectedParent"
+    />
   </div>
 </template>

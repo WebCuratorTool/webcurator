@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDialog } from "primevue/usedialog";
-import { defineAsyncComponent, computed, onMounted, ref } from "vue";
+import { computed, defineAsyncComponent, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 
 import WctTabViewPanel from "@/components/WctTabViewPanel.vue";
@@ -50,22 +50,35 @@ const showParentPicker = () => {
     },
     data: {
       groupId: groupId.value,
-      existingParentId: groupMemberOf.memberOf.length > 0 ? groupMemberOf.memberOf[0].id : undefined,
+      existingParentId:
+        groupMemberOf.memberOf.length > 0
+          ? groupMemberOf.memberOf[0].id
+          : undefined,
       onSelect: async (parentId: number) => {
         try {
-          const existingParentId = groupMemberOf.memberOf.length > 0 ? groupMemberOf.memberOf[0].id : undefined;
+          const existingParentId =
+            groupMemberOf.memberOf.length > 0
+              ? groupMemberOf.memberOf[0].id
+              : undefined;
 
           if (existingParentId && existingParentId !== parentId) {
-            await rest.delete(`groups/${existingParentId}/members/${groupId.value}`);
+            await rest.delete(
+              `groups/${existingParentId}/members/${groupId.value}`,
+            );
           }
 
           await rest.post(`groups/${parentId}/members/${groupId.value}`, {});
 
-          const memberOf = await rest.get("groups/" + groupId.value + "/memberOf");
-          groupMemberOf.setData(memberOf as { id: number; type: string; name: string }[]);
+          const memberOf = await rest.get(
+            "groups/" + groupId.value + "/memberOf",
+          );
+          groupMemberOf.setData(
+            memberOf as { id: number; type: string; name: string }[],
+          );
           alertStore.info("Parent group updated");
         } catch (err: unknown) {
-          const message = err instanceof Error ? err.message : "Failed to set parent group";
+          const message =
+            err instanceof Error ? err.message : "Failed to set parent group";
           alertStore.error(message);
         }
       },
@@ -75,17 +88,33 @@ const showParentPicker = () => {
 </script>
 
 <template>
-  <WctTabViewPanel>
-    <Message v-if="validationErrors" severity="warn" class="mb-4">{{ validationErrors }}</Message>
+  <div class="flex items-center justify-between mt-6">
+    <h4
+      style="display: inline-block; height: auto; margin: 0; padding: 0 0 4px 0"
+    >
+      General
+    </h4>
+  </div>
+  <WctTabViewPanel class="mt-2">
+    <Message v-if="validationErrors" severity="warn" class="mb-4">{{
+      validationErrors
+    }}</Message>
 
     <WctFormField label="Id">
       <p class="font-semibold">{{ groupGeneral.id || "(new)" }}</p>
     </WctFormField>
 
-    <WctFormField v-if="groupGeneral.type === 'sub-group' || editing" label="Parent Group">
+    <WctFormField
+      v-if="groupId && groupGeneral.type === 'sub-group'"
+      label="Parent Group"
+    >
       <div class="flex items-center gap-2 w-full">
         <InputText
-          :modelValue="groupMemberOf.memberOf.length > 0 ? groupMemberOf.memberOf[0].name : ''"
+          :modelValue="
+            groupMemberOf.memberOf.length > 0
+              ? groupMemberOf.memberOf[0].name
+              : ''
+          "
           readonly
         />
         <Button
@@ -114,7 +143,12 @@ const showParentPicker = () => {
     </WctFormField>
 
     <WctFormField label="Type">
-      <Select v-if="editing" v-model="groupGeneral.type" :options="groupTypes" showClear />
+      <Select
+        v-if="editing"
+        v-model="groupGeneral.type"
+        :options="groupTypes"
+        showClear
+      />
       <p v-else class="font-semibold">{{ groupGeneral.type }}</p>
     </WctFormField>
 
@@ -135,31 +169,63 @@ const showParentPicker = () => {
     </WctFormField>
 
     <WctFormField label="From Date">
-      <DatePicker v-if="editing" v-model="groupGeneral.dateFrom" showIcon dateFormat="dd/mm/yy" />
+      <DatePicker
+        v-if="editing"
+        v-model="groupGeneral.dateFrom"
+        showIcon
+        dateFormat="dd/mm/yy"
+      />
       <p v-else class="font-semibold">
-        {{ groupGeneral.dateFrom ? formatDate(groupGeneral.dateFrom.toString()) : "" }}
+        {{
+          groupGeneral.dateFrom
+            ? formatDate(groupGeneral.dateFrom.toString())
+            : ""
+        }}
       </p>
     </WctFormField>
 
     <WctFormField label="To Date">
-      <DatePicker v-if="editing" v-model="groupGeneral.dateTo" showIcon dateFormat="dd/mm/yy" />
+      <DatePicker
+        v-if="editing"
+        v-model="groupGeneral.dateTo"
+        showIcon
+        dateFormat="dd/mm/yy"
+      />
       <p v-else class="font-semibold">
-        {{ groupGeneral.dateTo ? formatDate(groupGeneral.dateTo.toString()) : "" }}
+        {{
+          groupGeneral.dateTo ? formatDate(groupGeneral.dateTo.toString()) : ""
+        }}
       </p>
     </WctFormField>
 
     <WctFormField label="Harvest Type">
       <div v-if="editing" class="flex flex-col gap-2">
         <div class="flex items-center gap-2">
-          <RadioButton v-model="groupGeneral.sipType" :value="2" inputId="sip-many" />
-          <label for="sip-many">Many SIP</label>
+          <RadioButton
+            v-model="groupGeneral.sipType"
+            :value="2"
+            inputId="sip-many"
+          />
+          <label for="sip-many">Generate one Harvest Result per member</label>
         </div>
         <div class="flex items-center gap-2">
-          <RadioButton v-model="groupGeneral.sipType" :value="1" inputId="sip-one" />
-          <label for="sip-one">One SIP</label>
+          <RadioButton
+            v-model="groupGeneral.sipType"
+            :value="1"
+            inputId="sip-one"
+          />
+          <label for="sip-one"
+            >Generate a single Harvest Result for this group</label
+          >
         </div>
       </div>
-      <p v-else class="font-semibold">{{ groupGeneral.sipType === 2 ? "Many SIP" : "One SIP" }}</p>
+      <p v-else class="font-semibold">
+        {{
+          groupGeneral.sipType === 2
+            ? "Generate one Harvest Result per member"
+            : "Generate a single Harvest Result for this group"
+        }}
+      </p>
     </WctFormField>
   </WctTabViewPanel>
 </template>

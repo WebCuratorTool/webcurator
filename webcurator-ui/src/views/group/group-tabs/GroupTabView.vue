@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { useGroupGeneralDTO } from "@/stores/group";
 
+import GroupTabPanelAccess from "./GroupTabPanelAccess.vue";
 import GroupTabPanelAnnotations from "./GroupTabPanelAnnotations.vue";
+import GroupTabPanelDescription from "./GroupTabPanelDescription.vue";
 import GroupTabPanelGeneral from "./GroupTabPanelGeneral.vue";
 import GroupTabPanelMemberOf from "./GroupTabPanelMemberOf.vue";
 import GroupTabPanelMembers from "./GroupTabPanelMembers.vue";
+import GroupTabPanelProfile from "./GroupTabPanelProfile.vue";
+import GroupTabPanelSchedules from "./GroupTabPanelSchedules.vue";
 
 defineProps<{
   editing: boolean;
@@ -49,9 +53,11 @@ const groupGeneral = useGroupGeneralDTO();
       </div>
     </div>
 
-    <div class="flex items-center justify-start w-7/8" style="padding: var(--p-tabs-tabpanel-padding)">
+    <div
+      class="flex items-center justify-start w-7/8"
+      style="padding: var(--p-tabs-tabpanel-padding)"
+    >
       <span class="title">{{ groupGeneral.name || "New Group" }}</span>
-      <Badge v-if="isGroupAvailable" :value="`ID ${groupGeneral.id}`" />
     </div>
   </div>
 
@@ -59,22 +65,55 @@ const groupGeneral = useGroupGeneralDTO();
     <Tabs value="0" class="tabview-custom w-full">
       <TabList>
         <Tab value="0">General</Tab>
-        <Tab value="1" :disabled="editing && groupGeneral.name === ''">Members</Tab>
-        <Tab value="2" :disabled="editing && groupGeneral.name === ''">Member Of</Tab>
-        <Tab value="3" :disabled="editing && groupGeneral.name === ''">Annotations</Tab>
+        <Tab value="1" :disabled="editing && groupGeneral.name === ''"
+          >Description</Tab
+        >
+        <Tab value="2" :disabled="editing && groupGeneral.name === ''"
+          >Profile</Tab
+        >
+        <Tab value="3" :disabled="editing && groupGeneral.name === ''"
+          >Schedules</Tab
+        >
+        <Tab value="4" :disabled="editing && groupGeneral.name === ''"
+          >Members</Tab
+        >
+        <Tab value="5" :disabled="editing && groupGeneral.name === ''"
+          >Member of</Tab
+        >
+        <Tab value="6" :disabled="editing && groupGeneral.name === ''"
+          >Annotations</Tab
+        >
+        <Tab value="7" :disabled="editing && groupGeneral.name === ''"
+          >Access</Tab
+        >
       </TabList>
       <TabPanels>
         <TabPanel value="0">
-          <GroupTabPanelGeneral :editing="editing" :validationErrors="validationErrors ?? ''" />
+          <GroupTabPanelGeneral
+            :editing="editing"
+            :validationErrors="validationErrors ?? ''"
+          />
         </TabPanel>
         <TabPanel value="1">
-          <GroupTabPanelMembers :editing="editing" />
+          <GroupTabPanelDescription :editing="editing" />
         </TabPanel>
         <TabPanel value="2">
-          <GroupTabPanelMemberOf :editing="editing" />
+          <GroupTabPanelProfile :editing="editing" />
         </TabPanel>
         <TabPanel value="3">
+          <GroupTabPanelSchedules :editing="editing" />
+        </TabPanel>
+        <TabPanel value="4">
+          <GroupTabPanelMembers :editing="editing" />
+        </TabPanel>
+        <TabPanel value="5">
+          <GroupTabPanelMemberOf :editing="editing" />
+        </TabPanel>
+        <TabPanel value="6">
           <GroupTabPanelAnnotations :editing="editing" />
+        </TabPanel>
+        <TabPanel value="7">
+          <GroupTabPanelAccess :editing="editing" />
         </TabPanel>
       </TabPanels>
     </Tabs>

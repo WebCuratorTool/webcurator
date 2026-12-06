@@ -4,8 +4,12 @@ import { onMounted } from "vue";
 import { useRouter } from "vue-router";
 
 import WctTabViewPanel from "@/components/WctTabViewPanel.vue";
-import { formatGroupState, groupStateList, useGroupListDataStore } from "@/stores/group";
 import { useAgenciesStore } from "@/stores/agencies";
+import {
+  formatGroupState,
+  groupStateList,
+  useGroupListDataStore,
+} from "@/stores/group";
 import { useUsersStore } from "@/stores/users";
 import { useAlertStore } from "@/utils/alertStore";
 import { useFetch, type UseFetchApis } from "@/utils/rest.api";
@@ -62,7 +66,10 @@ onMounted(() => {
   <div class="flex flex-col justify-start w-full">
     <h5>Query</h5>
     <div class="flex items-end justify-between w-full mb-4">
-      <div class="flex items-center justify-start sm:w-5/6 gap-4" id="grid-search">
+      <div
+        class="flex items-center justify-start sm:w-5/6 gap-4"
+        id="grid-search"
+      >
         <WctTopLabel label="Group ID" class="w-26">
           <InputNumber
             v-model="groupListData.searchTerms.groupId"
@@ -87,9 +94,14 @@ onMounted(() => {
     </div>
 
     <div class="flex items-center justify-between w-full mb-8">
-      <div class="flex items-center justify-start sm:w-5/6 gap-4" id="grid-search">
+      <div
+        class="flex items-center justify-start sm:w-5/6 gap-4"
+        id="grid-search"
+      >
         <InputGroup>
-          <InputGroupAddon pt:root:class="!text-gray-700">Agency</InputGroupAddon>
+          <InputGroupAddon pt:root:class="!text-gray-700"
+            >Agency</InputGroupAddon
+          >
           <Select
             id="agency"
             v-model="groupListData.searchTerms.agency"
@@ -101,7 +113,9 @@ onMounted(() => {
         </InputGroup>
 
         <InputGroup>
-          <InputGroupAddon pt:root:class="!text-gray-700">Owner</InputGroupAddon>
+          <InputGroupAddon pt:root:class="!text-gray-700"
+            >Owner</InputGroupAddon
+          >
           <Select
             id="owner"
             v-model="groupListData.searchTerms.owner"
@@ -124,7 +138,9 @@ onMounted(() => {
         </InputGroup>
 
         <InputGroup>
-          <InputGroupAddon pt:root:class="!text-gray-700">State</InputGroupAddon>
+          <InputGroupAddon pt:root:class="!text-gray-700"
+            >State</InputGroupAddon
+          >
           <MultiSelect
             v-model="groupListData.searchTerms.states"
             :options="groupStateList"
@@ -178,10 +194,18 @@ onMounted(() => {
             columnResizeMode="fit"
             resizableColumns
           >
-            <Column field="id" sortable header="Id" dataType="numeric" class="w-26" />
+            <Column
+              field="id"
+              sortable
+              header="Id"
+              dataType="numeric"
+              class="w-26"
+            />
             <Column field="name" header="Name" sortable>
               <template #body="{ data }">
-                <router-link :to="`/groups/${data.id}`">{{ data.name }}</router-link>
+                <router-link :to="`/groups/${data.id}`">{{
+                  data.name
+                }}</router-link>
               </template>
             </Column>
             <Column field="type" header="Type" sortable class="w-30" />
@@ -194,8 +218,16 @@ onMounted(() => {
             </Column>
             <Column header="Action" field="id" class="w-40">
               <template #body="{ data }">
-                <Button icon="pi pi-eye" text @click="router.push(`/groups/${data.id}`)" />
-                <Button icon="pi pi-pencil" text @click="router.push(`/groups/${data.id}`)" />
+                <Button
+                  icon="pi pi-eye"
+                  text
+                  @click="router.push(`/groups/${data.id}`)"
+                />
+                <Button
+                  icon="pi pi-pencil"
+                  text
+                  @click="router.push(`/groups/${data.id}`)"
+                />
                 <Button icon="pi pi-trash" text @click="deleteGroup(data.id)" />
               </template>
             </Column>

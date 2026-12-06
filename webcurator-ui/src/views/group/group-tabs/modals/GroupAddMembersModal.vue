@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { DynamicDialogInstance } from "primevue/dynamicdialogoptions";
-import { inject, onMounted, ref, type Ref } from "vue";
+import { inject, onMounted, type Ref, ref } from "vue";
 
-import type { GroupMember } from "@/types/group";
 import { formatGroupState } from "@/stores/group";
 import { formatTargetState } from "@/stores/target";
+import type { GroupMember } from "@/types/group";
 import { useFetch, type UseFetchApis } from "@/utils/rest.api";
 
 interface SearchItem {
@@ -32,7 +32,7 @@ if (!payload) {
 const { groupId, existingMemberIds, onAdd } = payload as {
   groupId: number;
   existingMemberIds: number[];
-  onAdd: (members: GroupMember[]) => Promise<void>;
+  onAdd: CallableFunction;
 };
 
 const rest: UseFetchApis = useFetch();
@@ -88,13 +88,15 @@ const fetchResults = async () => {
       agency: group.agency,
     }));
 
-    const targetItems: SearchItem[] = (targetsResp.targets || []).map((target) => ({
-      id: target.id,
-      type: "target",
-      name: target.name,
-      state: target.state,
-      agency: target.agency,
-    }));
+    const targetItems: SearchItem[] = (targetsResp.targets || []).map(
+      (target) => ({
+        id: target.id,
+        type: "target",
+        name: target.name,
+        state: target.state,
+        agency: target.agency,
+      }),
+    );
 
     results.value = [...groupItems, ...targetItems].filter(
       (item) => item.id !== groupId && !existingMemberIds.includes(item.id),
@@ -116,11 +118,29 @@ onMounted(() => {
 
 <template>
   <div class="flex gap-2 mb-3">
-    <InputText v-model="searchTerm" class="w-full" placeholder="Search by name" @keyup.enter="fetchResults" />
-    <Button class="wct-primary-button" label="Search" icon="pi pi-search" @click="fetchResults" />
+    <InputText
+      v-model="searchTerm"
+      class="w-full"
+      placeholder="Search by name"
+      @keyup.enter="fetchResults"
+    />
+    <Button
+      class="wct-primary-button"
+      label="Search"
+      icon="pi pi-search"
+      @click="fetchResults"
+    />
   </div>
 
-  <DataTable v-model:selection="selected" :value="results" dataKey="id" :loading="loading" size="small" paginator :rows="10">
+  <DataTable
+    v-model:selection="selected"
+    :value="results"
+    dataKey="id"
+    :loading="loading"
+    size="small"
+    paginator
+    :rows="10"
+  >
     <Column selectionMode="multiple" class="w-12" />
     <Column field="name" header="Name" />
     <Column field="type" header="Type" class="w-24" />
@@ -134,6 +154,11 @@ onMounted(() => {
 
   <div class="flex justify-end mt-4 gap-2">
     <Button label="Cancel" outlined @click="dialogRef?.close()" />
-    <Button class="wct-primary-button" label="Add Selected" @click="addSelected" :disabled="selected.length === 0" />
+    <Button
+      class="wct-primary-button"
+      label="Add Selected"
+      @click="addSelected"
+      :disabled="selected.length === 0"
+    />
   </div>
 </template>

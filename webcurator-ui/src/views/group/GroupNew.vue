@@ -3,7 +3,15 @@ import { ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import z from "zod";
 
-import { initNewGroup, useGroupAnnotationsDTO, useGroupGeneralDTO } from "@/stores/group";
+import {
+  initNewGroup,
+  useGroupAccessDTO,
+  useGroupAnnotationsDTO,
+  useGroupDescriptionDTO,
+  useGroupGeneralDTO,
+  useGroupProfileDTO,
+  useGroupSchedulesDTO,
+} from "@/stores/group";
 import { useAlertStore } from "@/utils/alertStore";
 import { useProgressStore } from "@/utils/progress";
 import { useFetch, type UseFetchApis } from "@/utils/rest.api";
@@ -21,6 +29,10 @@ const validationErrors = ref<string | undefined>();
 const rest: UseFetchApis = useFetch();
 
 const groupGeneral = useGroupGeneralDTO();
+const groupDescription = useGroupDescriptionDTO();
+const groupProfile = useGroupProfileDTO();
+const groupSchedules = useGroupSchedulesDTO();
+const groupAccess = useGroupAccessDTO();
 const groupAnnotations = useGroupAnnotationsDTO();
 
 const groupName = z.string().min(1, "Name is required");
@@ -28,14 +40,21 @@ const groupName = z.string().min(1, "Name is required");
 const save = async () => {
   const validationResult = groupName.safeParse(groupGeneral.name);
   if (!validationResult.success) {
-    validationErrors.value = z.flattenError(validationResult.error).formErrors[0];
+    validationErrors.value = z.flattenError(
+      validationResult.error,
+    ).formErrors[0];
     return;
   }
 
   progress.start();
+  let saved = false;
   try {
+    const profileData = groupProfile.getData();
     const dataReq = {
       general: groupGeneral.getData(),
+      description: groupDescription.getData(),
+      schedules: groupSchedules.getData(),
+      access: groupAccess.getData(),
       annotations: groupAnnotations.annotations.map((annotation) => ({
         date: annotation.date,
         note: annotation.note,
@@ -43,17 +62,40 @@ const save = async () => {
       })),
     };
 
+    if (profileData.id != null) {
+      Object.assign(dataReq, { profile: profileData });
+    }
+
+    if (profileData.id != null) {
+      profileData.overrides.forEach((override) => {
+        if (override.id == "blockedUrls" || override.id == "includedUrls") {
+          if (!Array.isArray(override.value)) {
+            override.value = override.value
+              ? override.value
+                  .toString()
+                  .split("\n")
+                  .filter((line) => line.trim() !== "")
+              : [];
+          }
+        }
+      });
+    }
+
     const response = await rest.post("groups", dataReq);
     if (response == 201 || response == 200) {
       showSuccessMessage();
       editing.value = false;
+      saved = true;
     }
   } catch (err: unknown) {
-    const msg = err as Error;
-    showErrorMessage(msg.message);
+    const message =
+      err instanceof Error && err.message ? err.message : "Failed to add group";
+    showErrorMessage(message);
   } finally {
     progress.end();
-    router.push("/groups/");
+    if (saved) {
+      router.push("/groups/");
+    }
   }
 };
 
@@ -77,7 +119,9 @@ watch(
   (newName) => {
     const validationResult = groupName.safeParse(newName);
     if (!validationResult.success) {
-      validationErrors.value = z.flattenError(validationResult.error).formErrors[0];
+      validationErrors.value = z.flattenError(
+        validationResult.error,
+      ).formErrors[0];
     } else {
       validationErrors.value = undefined;
     }

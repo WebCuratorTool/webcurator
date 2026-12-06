@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useDialog } from "primevue/usedialog";
-import { defineAsyncComponent, ref, computed } from "vue";
+import { computed, defineAsyncComponent, ref } from "vue";
 import { useRoute } from "vue-router";
 
 import WctTabViewPanel from "@/components/WctTabViewPanel.vue";
-import { useGroupMembersDTO, useGroupMemberOfDTO } from "@/stores/group";
+import { useGroupMemberOfDTO, useGroupMembersDTO } from "@/stores/group";
 import type { GroupMember } from "@/types/group";
 import { useAlertStore } from "@/utils/alertStore";
 import { useFetch, type UseFetchApis } from "@/utils/rest.api";
@@ -51,7 +51,8 @@ const removeMember = async (memberId: number) => {
     await refreshRelations();
     alertStore.info("Member removed");
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to remove member";
+    const message =
+      err instanceof Error ? err.message : "Failed to remove member";
     alertStore.error(message);
   }
 };
@@ -82,7 +83,8 @@ const showAddMembers = () => {
           await refreshRelations();
           alertStore.info("Members added");
         } catch (err: unknown) {
-          const message = err instanceof Error ? err.message : "Failed to add members";
+          const message =
+            err instanceof Error ? err.message : "Failed to add members";
           alertStore.error(message);
         }
       },
@@ -95,7 +97,9 @@ const moveSelectedTargets = () => {
     return;
   }
 
-  const targetMembers = selectedMembers.value.filter((member) => member.type === "target");
+  const targetMembers = selectedMembers.value.filter(
+    (member) => member.type === "target",
+  );
   if (targetMembers.length === 0) {
     alertStore.warning("Select one or more target members to move");
     return;
@@ -114,13 +118,17 @@ const moveSelectedTargets = () => {
         try {
           for (const member of targetMembers) {
             await rest.delete(`groups/${groupId.value}/members/${member.id}`);
-            await rest.post(`groups/${destinationGroupId}/members/${member.id}`, {});
+            await rest.post(
+              `groups/${destinationGroupId}/members/${member.id}`,
+              {},
+            );
           }
           selectedMembers.value = [];
           await refreshRelations();
           alertStore.info("Targets moved");
         } catch (err: unknown) {
-          const message = err instanceof Error ? err.message : "Failed to move targets";
+          const message =
+            err instanceof Error ? err.message : "Failed to move targets";
           alertStore.error(message);
         }
       },
@@ -130,13 +138,31 @@ const moveSelectedTargets = () => {
 </script>
 
 <template>
-  <div class="flex justify-end gap-2 mb-2" v-if="editing">
-    <Button icon="pi pi-plus" label="Add Members" text @click="showAddMembers" />
-    <Button icon="pi pi-share-alt" label="Move Targets" text @click="moveSelectedTargets" />
+  <div class="flex items-center justify-between mt-6">
+    <h4
+      style="display: inline-block; height: auto; margin: 0; padding: 0 0 4px 0"
+    >
+      Members
+    </h4>
+    <div v-if="editing" class="flex gap-2">
+      <Button
+        icon="pi pi-plus"
+        label="Add Members"
+        text
+        @click="showAddMembers"
+      />
+      <Button
+        icon="pi pi-share-alt"
+        label="Move Targets"
+        text
+        @click="moveSelectedTargets"
+      />
+    </div>
   </div>
 
-  <WctTabViewPanel>
+  <WctTabViewPanel class="mt-2">
     <DataTable
+      v-if="groupMembers.members.length > 0"
       :value="groupMembers.members"
       dataKey="id"
       size="small"
@@ -168,7 +194,7 @@ const moveSelectedTargets = () => {
       </Column>
     </DataTable>
 
-    <div v-if="groupMembers.members.length === 0" class="text-center">
+    <div v-else class="text-center">
       <p class="text-500">This group has no members.</p>
     </div>
   </WctTabViewPanel>
