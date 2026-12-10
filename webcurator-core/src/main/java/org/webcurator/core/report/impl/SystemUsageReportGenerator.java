@@ -95,7 +95,6 @@ public class SystemUsageReportGenerator implements ReportGenerator {
 				.setParameter("startDate", startDate)
 				.setParameter("endDate", endDate)
 				.setParameter("now", now.getTime())
-				.setParameter("allAgencies", agencyName)
 				.setParameter("agencyName", agencyName)
 				.list();
 
