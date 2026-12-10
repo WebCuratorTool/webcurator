@@ -96,9 +96,8 @@ public class SystemActivityReportGenerator implements ReportGenerator {
 		List results = currentSession().getNamedQuery(Audit.QRY_GET_ALL_BY_PERIOD_BY_AGENCY_BY_USER)
 				.setParameter("startDate", startDate)
 				.setParameter("endDate", endDate)
-				.setParameter("allAgencies", agencyName)
+				.setParameter("agency", agencyName)
 				.setParameter("agencyName", agencyName)
-				.setParameter("allUsers", username)
 				.setParameter("username", username)
 				.list();
 

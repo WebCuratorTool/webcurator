@@ -31,7 +31,7 @@ import java.util.Date;
 // lazy="false"
 @Entity
 @Table(name = "WCTAUDIT")
-@NamedQuery(name = "org.webcurator.domain.model.audit.Audit.getAllByPeriodByAgencyByUser", query = "SELECT au FROM Audit au, org.webcurator.domain.model.auth.User u, org.webcurator.domain.model.auth.Agency ag WHERE au.userOid=u.oid AND u.agency.oid=ag.oid AND au.dateTime>=:startDate AND au.dateTime<=:endDate AND ( :allAgencies='All agencies' OR ( :allAgencies!='All agencies' AND :agencyName = u.agency.name) ) AND ( :allUsers='All users' OR ( :allUsers!='All users' AND au.userOid=u.oid AND :username = u.username) ) ORDER BY au.dateTime")
+@NamedQuery(name = "org.webcurator.domain.model.audit.Audit.getAllByPeriodByAgencyByUser", query = "SELECT au FROM Audit au, org.webcurator.domain.model.auth.User u, org.webcurator.domain.model.auth.Agency ag WHERE au.userOid=u.oid AND u.agency.oid=ag.oid AND au.dateTime>=:startDate AND au.dateTime<=:endDate AND ( :agency='All agencies' OR ( :agency!='All agencies' AND :agencyName = u.agency.name) ) AND ( :username='All users' OR ( :username!='All users' AND au.userOid=u.oid AND :username = u.username) ) ORDER BY au.dateTime")
 public class Audit {
 
     /** Query to retrieve Audit messages for a given user. */
