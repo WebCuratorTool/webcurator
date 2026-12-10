@@ -36,7 +36,7 @@ import java.net.URI;
  * @author nwaight
  */
 public class HarvestCoordinatorNotifier extends AbstractRestClient implements HarvestAgentListener, CheckNotifier {
-    String subjectPrefix = null;
+    String agentName = null;
 
     /**
      * Flag used to control a harvest recovery attempt on startup.
@@ -167,7 +167,7 @@ public class HarvestCoordinatorNotifier extends AbstractRestClient implements Ha
             RestTemplate restTemplate = restTemplateBuilder.build();
             UriComponentsBuilder uriComponentsBuilder = UriComponentsBuilder
                     .fromHttpUrl(getUrl(WctCoordinatorPaths.NOTIFICATION_BY_SUBJECT))
-                    .queryParam("subject", this.subjectPrefix + " " + aSubject)
+                    .queryParam("subject", this.agentName + " " + aSubject)
                     .queryParam("notification-category", notificationCategory)
                     .queryParam("message", aMessage);
 
@@ -196,7 +196,7 @@ public class HarvestCoordinatorNotifier extends AbstractRestClient implements Ha
         this.attemptRecovery = attemptRecovery;
     }
 
-    public void setSubjectPrefix(String subjectPrefix) {
-        this.subjectPrefix = subjectPrefix;
+    public void setAgentName(String subjectPrefix) {
+        this.agentName = subjectPrefix;
     }
 }

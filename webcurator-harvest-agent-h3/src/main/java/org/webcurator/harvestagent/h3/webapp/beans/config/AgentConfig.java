@@ -250,7 +250,7 @@ public class AgentConfig {
         HarvestCoordinatorNotifier bean = new HarvestCoordinatorNotifier(harvestCoordinatorNotifierBaseUrl,
                 restTemplateBuilder);
         bean.setAttemptRecovery(harvestAgentAttemptHarvestRecovery);
-        bean.setSubjectPrefix(harvestAgentName);
+        bean.setAgentName(harvestAgentName);
         return bean;
     }
 
