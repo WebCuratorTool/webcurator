@@ -25,11 +25,15 @@ repositories {
 
 dependencies {
     // This artifact no longer exists in public repos and we don't seem to need it
-    //implementation 'com.sun.jmx:jmxri:1.2.1'
-    // implementation 'log4j:log4j:1.2.17'
-    // implementation 'org.quartz-scheduler:quartz:2.3.1'
-    // implementation 'com.sun.xml.bind:jaxb-impl:2.3.2'
-    // implementation 'com.sun.xml.bind:jaxb-core:2.3.0'
+    implementation 'javax.xml.bind:jaxb-api:2.3.1'
+    implementation 'org.glassfish.jaxb:jaxb-runtime:2.3.8'
+    implementation 'com.sun.activation:javax.activation:1.2.0'
+
+    // implementation 'com.sun.jmx:jmxri:1.2.1'
+    implementation 'log4j:log4j:1.2.17'
+    implementation 'org.quartz-scheduler:quartz:2.3.1'
+    implementation 'com.sun.xml.bind:jaxb-impl:2.3.2'
+    implementation 'com.sun.xml.bind:jaxb-core:2.3.0'
     implementation 'javax.xml.bind:jaxb-api:2.3.0'
     
     implementation 'org.netarchivesuite:heritrix3-wrapper:1.0.3'
