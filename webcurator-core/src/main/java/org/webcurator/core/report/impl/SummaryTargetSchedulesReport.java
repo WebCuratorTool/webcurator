@@ -79,7 +79,6 @@ public class SummaryTargetSchedulesReport implements ReportGenerator {
 	protected List<ResultSet> runReport(final String agencyName) {
 		// Get the results
 		List results = currentSession().getNamedQuery(AbstractTargetScheduleView.QRY_GET_SUMMARY_STATS_BY_AGENCY)
-				.setParameter("allAgencies", agencyName)
 				.setParameter("agencyName", agencyName)
 				.list();
 
